@@ -1,6 +1,7 @@
 from html import escape
 
 import matplotlib.pyplot as plt
+import numpy as np
 import seaborn as sns
 
 AGE = "Age"
@@ -209,53 +210,54 @@ def _insight(profile, profiles):
     if flags["rich"] and flags["keen"]:
         if priority is None:
             return (
-                "High income and already a high score. This is the customer to keep."
+                "High income and a high score. Hypothesis: a discount here buys spend the file already shows. "
+                "Hold this group out of the first test."
             )
         return (
-            "High income and already a high score. This is the customer to keep. "
-            f"Leave them out of the discount written for Cluster {priority['id']}."
+            "High income and a high score. Hypothesis: a discount here buys spend the file already shows. "
+            f"Hold them out of the first test written for Cluster {priority['id']}. "
+            "Whether they would take a discount is still open."
         )
     if flags["rich"] and flags["quiet"]:
         if protect is None:
             return (
-                "This person can pay and barely spends. A score near the bottom "
-                "makes this the offer to design."
+                "High income and a low score. Hypothesis: some offer could raise their spend. "
+                "A discount is one candidate to test, not a need this file has shown."
             )
         return (
-            "This person can pay and barely spends. Same income as the best customers, "
-            "with a score near the bottom. This is the offer to design."
+            "High income and a low score, against the high scorers at the same income. "
+            "Hypothesis: some offer could raise their spend. A discount is one candidate, not a proven need."
         )
     if flags["poor"] and flags["keen"]:
         if flags["younger"]:
             return (
-                "A young customer who already spends freely on a small income. "
-                "Keep them with a cheaper offer. Do not push the premium one."
+                "A young customer with a high score and a small income. "
+                "Hypothesis: a lower price fits this wallet. A discount is not ruled out. Neither idea has been tested."
             )
         return (
-            "This customer spends freely on a small income. Keep them with a cheaper offer. "
-            "Do not push the premium one."
+            "A high score on a small income. Hypothesis: a lower price fits this wallet. "
+            "A discount is not ruled out, and neither offer is tested."
         )
     if flags["poor"] and flags["quiet"]:
         return (
-            "A small wallet and a low score. They are not the growth bet. "
-            "A light, low-cost offer is enough."
+            "A small income and a low score. Hypothesis: a light, low-cost offer is enough. "
+            "They are not the first test."
         )
     if profile["name"] == "the younger middle" and older is not None:
         gap = int(round(older["age"] - profile["age"]))
         return (
             f"Same middle score as Cluster {older['id']}, about {gap} years younger. "
-            "One standard offer still fits. The message can be younger. "
-            "The discount should not be deeper."
+            "Hypothesis: one standard offer fits both. A deeper discount is a separate test."
         )
     if profile["name"] == "the older middle":
         if profile["income_label"] < profile["baseline"]["income"]:
             return (
                 "A settled shopper with a middle score and income under the file average. "
-                "One standard offer fits this group. They are not the place to spend a discount."
+                "Hypothesis: one standard offer fits. A deeper discount is a separate test."
             )
         return (
             "A settled shopper with a middle income and a middle score. "
-            "One standard offer fits this group. They are not the place to spend a discount."
+            "Hypothesis: one standard offer fits. A deeper discount is a separate test."
         )
     return _fallback_insight(profile)
 
@@ -481,7 +483,7 @@ def cluster_scatter_3d(customers, pipeline):
 
 def _centers_in_original_units(pipeline):
     # Title: Put the centers back into original units
-    # Explanation: Undo PCA and scaling so centers read as age, income, and score.
+    # Explanation: Undo scaling, and undo PCA when the pipeline used it.
     names = list(pipeline["preprocessing"].get_feature_names_out())
     numeric_idx = [i for i, name in enumerate(names) if name.startswith("stdscaler__")]
     scaler = pipeline["preprocessing"].named_transformers_["stdscaler"]
@@ -648,11 +650,11 @@ def plot_k_selection(elbow, silhouette, chosen_k):
     sns.lineplot(x=list(elbow), y=list(elbow.values()), marker="o", ax=axs[0])
     axs[0].set_xlabel("Number of groups (k)")
     axs[0].set_ylabel("Inertia (lower is tighter)")
-    axs[0].set_title("Elbow: the drop slows after 5 to 6 groups")
+    axs[0].set_title("Elbow: extra groups keep tightening the fit")
     sns.lineplot(x=list(silhouette), y=list(silhouette.values()), marker="o", ax=axs[1])
     axs[1].set_xlabel("Number of groups (k)")
     axs[1].set_ylabel("Silhouette (higher is cleaner)")
-    axs[1].set_title("Silhouette: 4, 5, and 6 are close")
+    axs[1].set_title("Silhouette on the scaled columns, peak at the chosen k")
     axs[1].set_ylim(0, 0.5)
     for ax in axs:
         ax.axvline(chosen_k, color="gray", linestyle="--", linewidth=1)
@@ -691,6 +693,21 @@ def plot_cluster_boxplots(customers):
         title="Cluster",
     )
     fig.savefig(_images_dir() / "cluster_boxplots.png", dpi=150, bbox_inches="tight")
+    plt.show()
+
+
+def plot_resample_agreement(scores):
+    # Title: Plot agreement across resamples
+    # Explanation: Show how often a new draw recovers the same groups.
+    fig, ax = plt.subplots(figsize=(7.4, 4.2))
+    sns.histplot(scores, bins=np.linspace(0.5, 1.0, 21), ax=ax, color="#24527a")
+    ax.axvline(0.8, color="#c44900", linestyle="--", linewidth=1.2)
+    ax.set_xlim(0.5, 1.01)
+    ax.set_xlabel("Agreement with the full-file groups (adjusted Rand index)")
+    ax.set_ylabel("Resamples")
+    ax.set_title("Same groups on a resampled file")
+    fig.tight_layout()
+    fig.savefig(_images_dir() / "resample_agreement.png", dpi=150, bbox_inches="tight")
     plt.show()
 
 

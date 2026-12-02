@@ -1,117 +1,124 @@
-# Five offers, not one campaign for "high income"
+# Six groups, and two that must not share an offer
 
 A mall has 200 loyalty-card customers and one tempting shortcut: aim the campaign at people who earn more. That shortcut is wrong. Annual income and the spending score move together by **0.01**. Two groups earn about the same, **$87k** and **$89k**, and their scores are **82** and **17**.
 
-**The decision.** Keep the 39 high spenders off the discount. Test one offer on the 34 high earners who barely spend. Give the 22 young, high-score customers a cheaper offer. Send one standard offer to the other 105. Gender does not get its own campaign.
+**The decision.** Gender stays out of the model. Six groups is the smallest split that separates offers, and it is the silhouette peak (**0.428**). The first hypothesis to test is one offer on the **33** quiet high earners. The smaller arm is **16**. Hold the **39** high scorers out of that test. On a score stand-in, 16 per arm has 80% power for a gap of **10.2 points**, and **28%** power for a **5-point** gap. A null result would not show that the group ignores price.
 
 The right-hand side of the chart is the whole case. Past about $70k, customers split into a high-score cloud and a low-score cloud. One campaign for "high income" would write to both.
 
 ![Income against spending score. Above about $70k the customers split into a high-score group and a low-score group.](reports/images/income_vs_spending.png)
 
-*Before any model. The dashed lines are a briefing cut at $40k, $70k, score 40, and score 60. Orange is the test. Green is the group to protect.*
+*Before any model. The dashed lines are a briefing cut at $40k, $70k, score 40, and score 60. Orange is the group to test. Green is the group to hold out of that test.*
 
-The spending score is a score the mall assigned, from 1 to 100. A live product would measure spend, a published app, a paid plan, or a renewal. The method below is what transfers.
+The spending score is a score the mall assigned, from 1 to 100. A live product would measure spend, a published app, a paid plan, or a renewal. The method below is what transfers. None of the offers is a measured lift.
 
 ## Why the business should care
 
-One campaign aimed at "affluent customers" mixes two opposite people. The high spenders already hold **32% of the score** with **20% of the customers**. The quiet high earners are **17% of the customers** and **6% of the score**. Discounting both groups buys nothing from the first and may be the only way to move the second. You cannot tell which until you split them.
+One campaign aimed at "affluent customers" mixes two opposite people. The high scorers are **39 customers, 19.5% of the file, and about 32% of the score**. The quiet high earners are **33 customers, 16.5% of the file, and about 6% of the score**. Discounting both is a guess: the high scorers might value a discount too, and the quiet high earners might need something other than price. You cannot tell until you test one group and hold the other out.
 
 ![Share of customers against share of spending score. High spenders hold about a third of the score with a fifth of the people. Quiet high earners hold about a fifth of the people and a thin slice of the score.](reports/images/group_shares.png)
 
-*Same briefing cut. Blue is headcount. Orange is score mass. The middle is the largest bar and an average customer. The two high-income rows are the ones that must not share an offer.*
+*Same briefing cut, before the model. Blue is headcount. Orange is score mass. The two high-income rows are the ones that must not share an untested offer.*
 
-The same split, on a product that sells plans and credits, changes the metrics a growth team actually owns:
+The same split, on a product that sells plans and credits, is a set of hypotheses. This file has no revenue, no plan, and no experiment.
 
-| What the business watches | What this file shows | How the same move helps |
+| What the business watches | What this file shows | Hypothesis a test would have to show |
 |---|---|---|
-| **Activation** | Priority can pay and barely acts: 34 people, score 17. | Build the first-success path for people who look ready and have not arrived. Leave people who already arrived on the path they use. |
-| **Free-to-paid conversion** | Same income, scores 82 and 17. Ability to pay is a poor proxy for conversion. | Test the offer on the low-action slice. Conversion there can rise while people who already pay stay off the discount. |
-| **Gross margin** | A discount on Protect lands on 39 people who already hold 32% of the score. | Margin rises when the discount stops landing on behavior you already have. Discount cost per customer is the guardrail. |
-| **Retention** | Protect already spends. A discount can teach that group to wait for the next one. | Keep acquisition offers off the retained, high-use group. Watch that their spend does not fall during the test. |
-| **ARPU and packaging** | Two groups with the same income use the product in opposite ways. | Plan price is a weak stand-in for usage. Split the high plan by behavior before changing the price or the package. |
-| **CAC payback** | The two middle groups are 105 people, 53% of the file, with scores of 42 and 45. | A broad middle campaign buys headcount. One standard offer keeps acquisition spend on the slice that can pay it back. |
-| **Credit design** | 22 young customers score 79 on an income of $26k. They are active on a small wallet. | A cheaper path keeps heavy use profitable and keeps beginners from bouncing off a premium price. |
-
-None of these rows is a measured lift. The file has no revenue, no plan, and no experiment. The rows are the offer plan, and the test that would prove it.
+| **Activation** | Priority can pay and barely acts: 33 people, score 17. | A first-success path moves people who look ready and have not arrived. People who already arrived stay off that path until their own test. |
+| **Free-to-paid conversion** | Same income, scores 82 and 17. Ability to pay is a poor proxy for action. | An offer on the low-action slice can raise conversion. Whether people who already act would also take a discount is a separate question. |
+| **Gross margin** | A discount on Protect would land on 39 people who already hold about 32% of the score. | Holding them out of the first test protects margin. It does not prove they would ignore a discount. Discount cost per customer is the guardrail. |
+| **Retention** | Protect already spends. A discount might teach that group to wait for the next one. | Watch their spend during the Priority test. A drop would mean the test is training the best customers to wait. |
+| **ARPU and packaging** | Two groups with the same income use the product in opposite ways. | Plan price is a weak stand-in for usage. Split the high plan by behavior before changing the price. |
+| **CAC payback** | The two middle groups are 84 people, 42% of the file, with scores of 49 and 48. | One standard offer is the hypothesis. A deeper discount for the middle is a different test, with its own sample size. |
+| **Credit design** | 23 young customers score 78 on an income of $25k. | A cheaper path is the hypothesis. A discount is not ruled out, and 23 people cannot show that either offer failed. |
 
 ## Highlights
 
 - **The obvious proxy failed, and the failure is quantified.** Income and spending score correlate at 0.01. Age and score correlate at −0.33. The campaign cannot be "target high income."
-- **The missed group has a size.** Priority is 34 customers, age 41, income $89k, score 17. Protect is 39 customers, age 33, income $87k, score 82. Same wallet. A 65-point gap in behavior.
-- **Value and headcount are different numbers.** Protect is 20% of people and 32% of the score. Priority is 17% of people and 6% of the score. The young high-score group is 11% of people and 17% of the score.
-- **A slightly prettier model was turned down.** On the final feature space, 6 groups score a silhouette of 0.42 and 5 groups score 0.41. The sixth group does not change an offer, so the model stays at 5.
-- **Gender was tested and then kept out of the offer.** The file is 56% women. Only the younger middle (66% women) and Priority (59% men) lean by 10 points or more. The offer stays the same. The wording can change.
-- **The next step is a test, with the metric named in advance.** Half of Priority gets the offer. Half does not. The metric is real spend per customer. Protect stays out, so margin and retention cannot be spent to manufacture a win.
+- **Gender was removed, not waved away.** The three PCA axes that used to be "the model" still carry a gender weight of **0.06**. Dropping that axis leaves the same groups as leaving gender in (adjusted Rand **1.00**). Taking the column out changes the groups (adjusted Rand **0.67**). The model is K-means on scaled age, income, and score. PCA of those three columns, kept in full, is only a rotation.
+- **A simpler k was turned down for a reason.** Five groups, no PCA and no gender, score silhouette **0.417** and put **0** customers in a young high-score group. Six groups score **0.428** and separate **23**. Seven drops back to **0.417** and adds another middle, not a new offer. The next highest silhouette is k=9 at **0.418**.
+- **The groups come back.** Ten starts across 30 seeds: mean adjusted Rand **0.99**, worst **0.94**. One start falls to **0.55**, so the pipeline keeps 10 starts. On 200 resamples the mean is **0.93** and the 10th percentile is **0.86**. Priority and Protect clear an overlap of 0.80 on every draw. All three budget sets clear it on **189 of 200** draws.
+- **The test is sized.** Priority is 33 people, so the smaller arm is 16. At alpha 0.05 and 80% power that arm sees a gap of **10.2 points** on the score stand-in (effect **1.02**). A 5-point gap needs **64 per arm**. The score spread is a planning stand-in, not spend.
 
-## The five groups
+![Agreement of 200 resamples with the full-file groups. Most draws sit above 0.9. A dashed line marks 0.8.](reports/images/resample_agreement.png)
 
-File average: age 39, income $61k, spending score 50, 56% women. 200 rows, no missing values.
+*Each bar is a resample of the 200 customers. The dashed line is the 0.80 agreement bar fixed before the draws were read. A few draws fall apart. The budget sets still overlap.*
 
-| Group | People | Age | Income | Score | Share of score | Offer |
+## The six groups
+
+File average: age 39, income $61k, spending score 50, 56% women. 200 rows, no missing values. Shares below are the model, not the briefing cut in the charts above.
+
+| Group | People | Age | Income | Score | Share of score | Hypothesis |
 |---|---:|---:|---:|---:|---:|---|
-| Protect | 39 (20%) | 33 | $87k | 82 | 32% | Already spending. Keep this group off the discount. |
-| Priority | 34 (17%) | 41 | $89k | 17 | 6% | The test. High income, almost no spending. |
-| Young, small wallet | 22 (11%) | 25 | $26k | 79 | 17% | A cheaper offer. Active, with a small wallet. |
-| Older middle | 58 (29%) | 56 | $48k | 42 | 24% | One standard offer, shared with the younger middle. |
-| Younger middle | 47 (24%) | 28 | $50k | 45 | 21% | Same standard offer. 66% women, so the message can speak to them first. |
+| Protect | 39 (19.5%) | 33 | $87k | 82 | 32% | Hold out of the first test. A discount here might only buy behavior the file already shows. Untested. |
+| Priority | 33 (16.5%) | 42 | $89k | 17 | 6% | First test. High income, low score. A discount is one candidate, not a proven need. 58% men, against 44% in the file: wording only. |
+| Young, small wallet | 23 (11.5%) | 25 | $25k | 78 | 18% | A lower price might fit this wallet. A discount is not ruled out. |
+| Older middle | 45 (22.5%) | 56 | $54k | 49 | 22% | One standard offer, shared with the younger middle. |
+| Younger middle | 39 (19.5%) | 27 | $57k | 48 | 19% | Same standard offer. Women are 64%, eight points above the file, inside the ten-point band. |
+| Low score, small wallet | 21 (10.5%) | 46 | $26k | 19 | 4% | A light offer is a later hypothesis. Not the first test. |
 
-The model keeps that split and adds age. Clusters 2 and 4 sit at the same high income. Their scores do not overlap. Cluster 3 is young, on a small income, with a high score. Clusters 0 and 1 are the middle, separated by age.
+Clusters 2 and 3 sit at the same high income. Their scores do not overlap. Cluster 4 is young, on a small income, with a high score. Clusters 0 and 1 are the middle, separated by age. Cluster 5 is the low-income, low-score corner the five-group model had folded into the middle.
 
-![Boxplots of age, income, and spending score for the five groups.](reports/images/cluster_boxplots.png)
+![Boxplots of age, income, and spending score for the six groups.](reports/images/cluster_boxplots.png)
 
-*Cluster 4 (purple) is Protect. Cluster 2 (green) is Priority. Cluster 3 (red) is the young, small wallet. Clusters 0 and 1 are the two middles.*
+*Cluster 3 is Protect. Cluster 2 is Priority. Cluster 4 is the young, small wallet. Cluster 5 is the low score on a small wallet. Clusters 0 and 1 are the two middles.*
 
 ## The pipeline, and the decision at each step
 
 Read the notebooks in this order.
 
 1. [Who should get a different offer?](notebooks/01-who-should-get-a-different-offer.ipynb)
-2. [Five groups and the offer for each](notebooks/02-five-groups-and-the-offer-for-each.ipynb)
+2. [Six groups and the offer for each](notebooks/02-six-groups-and-the-offer-for-each.ipynb)
 
 ```text
 mall_customers.csv
         │
         ▼
-drop CustomerID ──► scale age, income, score + one-hot gender
+drop CustomerID ──► gender stays on the profile, out of the distance
         │
         ▼
-PCA, keep 3 axes (86% of the variation)
+scale age, income, score
         │
         ▼
-choose k on those same 3 axes ──► K-means, k = 5
+reject "PCA removes gender" ──► gender-in and PCA-3 match (Rand 1.00)
+        │                         gender-out differs (Rand 0.67)
+        ▼
+choose k on the scaled columns ──► K-means, k = 6, 10 starts
+        │
+        ▼
+30 seeds and 200 resamples
         │
         ▼
 centers back in years, dollars, and score
         │
         ▼
-one offer per group, and a randomized test for Priority
+hypotheses per group, and a test sized to 16 per arm
 ```
 
 **1. Open the file and set the question.** The question is which customers should get a different offer. CustomerID is an identifier, so it leaves the model. The briefing label that cuts income and score by hand stays out too. Feeding it in would hand the model the answer.
 
-**2. Test the shortcut before modeling.** Histograms, a correlation heatmap, and a scatter of income against score. The income-to-score correlation is 0.01, so "high income" is not one audience. Hand-drawn corners (income at $40k and $70k, score at 40 and 60) make the same five shapes visible before any algorithm. Those cuts are a briefing. The model is allowed to move them.
+**2. Test the shortcut before modeling.** Histograms, a correlation heatmap, and a scatter of income against score. The income-to-score correlation is 0.01, so "high income" is not one audience. Hand-drawn corners (income at $40k and $70k, score at 40 and 60) make the shapes visible before any algorithm. Those cuts are a briefing. The model is allowed to move them.
 
-**3. Scale, because K-means uses distance.** Income runs from 15 to 137. The score runs from 1 to 99. Age runs from 18 to 70. Unscaled, the wider numbers would decide the groups. `StandardScaler` puts each number at mean 0 and spread 1, so age gets an equal vote. Gender is a category, so `OneHotEncoder` writes Female and Male as two 0/1 columns. `ColumnTransformer` does both and drops every other column.
+**3. Scale, and leave gender out.** Income runs from 15 to 137. The score runs from 1 to 99. Age runs from 18 to 70. Unscaled, the wider numbers would decide the groups. `StandardScaler` puts each number at mean 0 and spread 1. Gender does not enter that table. The exploration already showed the boxes overlap.
 
-**4. Keep three PCA axes, and drop the gender axis.** Five prepared columns go in. Female and Male are the same fact written twice, so one axis explains 0%. The axes that remain:
+**4. Do not use PCA to drop gender.** Five prepared columns, with gender included, still put a gender weight of **0.06** on the three axes an earlier model kept. K-means on those three axes matches K-means on the five columns with no PCA (adjusted Rand **1.00**). K-means on the three scaled numbers, gender removed, matches that partition at only **0.67**. Removing the column is what removes gender. On those three numbers, PCA that keeps all three axes explains **100%** and does not change distances, so the final model has no PCA step.
 
-| Axis | Share | What it is |
-|---|---:|---|
-| PC1 | 38% | Age against spending score |
-| PC2 | 29% | Income |
-| PC3 | 19% | Age and spending score together |
-| PC4 | 14% | Gender. Left out. |
-| PC5 | 0% | The repeated gender column. Empty. |
+**5. Choose 6 groups on the scaled columns.** Elbow and silhouette run from k = 2 to k = 10. Inertia keeps falling. Silhouette at 4, 5, 6, and 7 is 0.404, 0.417, 0.428, and 0.417. Five groups put **0** customers in a young high-score set, so the cheaper-offer hypothesis disappears. Six groups separate **23**. Seven does not add an offer. **Six is the smallest k that separates offers that should differ, and it is the peak.**
 
-Three axes keep **86%**. Two axes would drop a real spending pattern. Four would put gender back into the distance, after the exploration had already shown gender does not split spending. A rule of "keep every axis with eigenvalue above 1" would stop at two and throw away PC3. The business question overrules that rule.
+**6. Fit one pipeline, then try to break it.** `Pipeline` chains `StandardScaler` and `KMeans(n_clusters=6, n_init=10, random_state=42)`. The centers come back through the scaler into age, income, and score. Stability was scored against that fit. A budget set "comes back" when its overlap with the full-file set is at least 0.80, a bar set before the resamples were read. Ten starts agree (mean adjusted Rand 0.99, worst 0.94). One start does not (worst 0.55). Two hundred resamples average 0.93. Priority and Protect come back on all 200 draws. The young high-score set comes back on 189.
 
-**5. Choose 5 groups on the same axes the model uses.** Elbow and silhouette are computed on the 3 PCA axes, from k = 2 to k = 10. Inertia keeps falling, which it always does. Silhouette at 4, 5, and 6 is 0.40, 0.41, and 0.42. Four groups glue the young high-score customers into the middle and hide the cheaper offer. Six groups add a small low-income, low-score pocket and change no offer. **Five is the smallest k that separates offers that should differ.**
+**7. Turn the groups into hypotheses.** Profiles, a rotatable 3D chart, and boxplots are calls to `notebooks/src/plots.py`. The charts support the table above. They are not a measured response to an offer.
 
-**6. Fit one pipeline and read the centers in original units.** `Pipeline` chains preprocessing, `PCA(n_components=3)`, and `KMeans(n_clusters=5, n_init=10, random_state=42)`. Several random starts, and the tightest fit is kept. K-means places each customer at the nearest center, then moves the center to the group average, and repeats. The cost it minimizes is inertia. The centers it returns sit in PCA space, so they are inverted back through PCA and the scaler before anyone reads them as age, income, and score. They match the group means.
+**8. Size the test before anyone reads a null as an answer.** Priority has 33 customers, so the arms are 16 and 17. Power uses the smaller arm, a two-sided test, alpha 0.05, and a target of 80%. The spending score inside Priority has a spread of **9.96 points**. That spread is not spend. It is the stand-in for planning.
 
-**7. Turn the groups into actions.** Profiles, a rotatable 3D chart, and boxplots are calls to `notebooks/src/plots.py`. The charts support the table above. They are not the result.
+| Gap on the score stand-in | Power with 16 per arm | Customers per arm for 80% power |
+|---|---:|---:|
+| 5 points (about half a standard deviation) | 28% | 64 |
+| 8 points (effect 0.80) | 59% | 26 |
+| 10 points | 78% | — |
+| 10.2 points (effect 1.02) | 80% | 16 |
 
-**8. Prove it with a test, or do not roll it out.** Assign Priority at random. Half receive the offer, half stay in the file and receive nothing. The primary metric is spend per customer over a window chosen before the test starts. Discount cost is a guardrail. Protect is excluded, and Protect's spend is watched so a win on Priority cannot be paid for by training the best customers to wait. If the lift does not clear the discount, Priority is not waiting for a discount.
+If the real spend spread is wider, the required file is larger. Recompute before launch. A miss on 16 per arm can be the wrong offer, or a lift below 10.2 points on this stand-in. It is not evidence that the group is insensitive to price. High scorers might respond to a discount too. That is a later test.
 
 ## What is in the folder
 
@@ -122,7 +129,8 @@ Three axes keep **86%**. Two axes would drop a real spending pattern. Four would
 | `models/offer_groups_pipeline.pkl` | The fitted pipeline. Rerun notebook 02 to rebuild it. |
 | `reports/images/` | The charts the notebooks save. |
 | `references/data-dictionary.md` | Column definitions. |
-| `notebooks/src/plots.py` | Every chart. The notebooks call these functions. |
+| `notebooks/src/plots.py` | Every chart, and the profile cards. |
+| `notebooks/src/checks.py` | Seed agreement, resample overlap, and the power calculation. |
 | `notebooks/src/config.py` | Paths to the data, the model, and the images. |
 
-Stack: Python, pandas, scikit-learn (`ColumnTransformer`, `StandardScaler`, `OneHotEncoder`, `PCA`, `KMeans`, `Pipeline`), matplotlib, seaborn, and a Plotly 3D chart.
+Stack: Python, pandas, scikit-learn (`ColumnTransformer`, `StandardScaler`, `OneHotEncoder`, `PCA`, `KMeans`, `Pipeline`), statsmodels (the power calculation), matplotlib, seaborn, and a Plotly 3D chart. `OneHotEncoder` and `PCA` are in the gender check. They are not in the saved model.
