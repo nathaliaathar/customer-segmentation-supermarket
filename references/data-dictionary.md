@@ -2,6 +2,8 @@
 
 Mall customers (`mall_customers.csv`): 200 rows, 5 columns, no missing values.
 
+`customers_with_offer_groups.csv` is the same file plus `cluster`. Gender is kept so each group can be described. It is not an input to the grouping model. The spending score is assigned by the mall. It is not revenue and not a response to an offer.
+
 | Column name               | Description                                              | Data type   |
 |---------------------------|----------------------------------------------------------|-------------|
 | `CustomerID`              | Unique customer identifier, from 1 to 200                | Numeric     |
